@@ -935,19 +935,6 @@ h1 span, h2 span { color: var(--cor-clara); }
   background: var(--cor-principal);
 }
 
-.academy-dots {
-  position: absolute;
-  top: 0;
-  right: 0;
-  width: 34%;
-  height: 100%;
-  opacity: 0.25;
-  background-image: radial-gradient(circle, var(--cor-clara) 0.8px, transparent 1px);
-  background-size: 12px 12px;
-  mask-image: linear-gradient(90deg, transparent, #000);
-  pointer-events: none;
-}
-
 .academy-grid {
   position: relative;
   z-index: 1;
