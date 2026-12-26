@@ -377,8 +377,8 @@ h1 span, h2 span { color: var(--cor-clara); }
 
 .hero-photo {
   width: 100%;
-  height: min(540px, 47vw);
-  min-height: 380px;
+  height: auto;
+  min-height: 0;
   border-radius: 4px;
 }
 
@@ -1290,7 +1290,6 @@ h1 span, h2 span { color: var(--cor-clara); }
   .hero-stats strong { font-size: 29px; }
   .hero-stats span { max-width: 94px; font-size: 10px; }
   .hero-visual { padding: 0 0 28px 12px; }
-  .hero-photo { height: 105vw; min-height: 340px; max-height: 500px; }
   .hero-photo-caption { left: 12px; font-size: 10px; }
   .hero-side-note { left: -5px; font-size: 8px; }
   .hero-bottomline { margin-top: 34px; font-size: 8px; letter-spacing: 0.08em; }
