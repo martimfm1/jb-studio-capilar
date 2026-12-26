@@ -85,9 +85,11 @@ function Logo() {
   return (
     <a className="brand" href="#inicio" aria-label="JB Studio Capilar — início">
       {loaded ? (
-        <img
+        <Image
           src="/images/jb-logo.png"
           alt="JB Studio Capilar"
+          width={164}
+          height={54}
           className="brand-logo"
           onError={() => setLoaded(false)}
         />
@@ -335,7 +337,7 @@ export default function JBWebsite() {
 
             <aside className="location-detail" aria-live="polite">
               <div className="detail-topline">
-                <span>LOCALIZAÇÃO SELECCIONADA</span>
+                <span>LOCALIZAÇÃO SELECIONADA</span>
                 <span className="detail-marker">● {store.shortName}</span>
               </div>
               <h3>{store.name}</h3>
@@ -603,7 +605,7 @@ export default function JBWebsite() {
             <p>Escolhe a loja, encontra o horário certo e confirma a tua marcação online.</p>
           </div>
           <div className="final-cta-action">
-            <span>LOJA SELECCIONADA</span>
+            <span>LOJA SELECIONADA</span>
             <strong>{store.name}</strong>
             <BookingLink store={store} className="button button-primary final-booking">
               Marcar agora na {store.shortName}
@@ -638,7 +640,7 @@ export default function JBWebsite() {
             <a href="#perguntas">Perguntas frequentes</a>
           </div>
           <div className="footer-column footer-store" aria-live="polite">
-            <span className="footer-heading">LOJA ACTUAL</span>
+            <span className="footer-heading">LOJA ATUAL</span>
             <strong>{store.name}</strong>
             <span>{store.address}</span>
             <button type="button" onClick={() => document.getElementById("lojas")?.scrollIntoView({ behavior: "smooth" })}>
