@@ -22,6 +22,7 @@ type Store = {
   saturdayHours: string;
   bookingUrl: string;
   heroImage: string;
+  heroAspectRatio: string;
   services: Service[];
 };
 
@@ -37,6 +38,7 @@ const STORES: Record<StoreId, Store> = {
     bookingUrl:
       "https://www.fresha.com/pt-PT/a/jb-studio-capilar-alcabideche-rua-cesaltina-fialho-gouveia-199-z19bk1x5/all-offer?venue=true",
     heroImage: "/images/hero-alcabideche.jpg",
+    heroAspectRatio: "1307 / 740",
     services: [
       { name: "Corte degradê", duration: "45 min", price: "15 €" },
       { name: "Corte clássico", duration: "30 min", price: "15 €" },
@@ -55,6 +57,7 @@ const STORES: Record<StoreId, Store> = {
     bookingUrl:
       "https://www.fresha.com/pt-PT/a/dany-barbershop-agendamentos-algueirao-mem-martins-algueirao-mem-martins-avenida-chaby-pinheiro-ppa5hmhd/all-offer?venue=true",
     heroImage: "/images/hero-sintra.jpg",
+    heroAspectRatio: "935 / 529",
     services: [
       { name: "Corte degradê", duration: "45 min", price: "14 €" },
       { name: "Corte simples", duration: "30 min", price: "12 €" },
@@ -108,18 +111,20 @@ function PhotoFrame({
   alt,
   label,
   className = "",
-  priority = false
+  priority = false,
+  aspectRatio
 }: {
   src: string;
   alt: string;
   label: string;
   className?: string;
   priority?: boolean;
+  aspectRatio?: string;
 }) {
   const [available, setAvailable] = useState(true);
 
   return (
-    <figure className={`photo-frame ${className}`}>
+    <figure className={`photo-frame ${className}`} style={aspectRatio ? { aspectRatio } : undefined}>
       {available ? (
         <Image
           src={src}
@@ -274,6 +279,7 @@ export default function JBWebsite() {
               key={store.id}
               src={store.heroImage}
               priority
+              aspectRatio={store.heroAspectRatio}
               alt={`Espaço JB Studio Capilar em ${store.shortName}`}
               label={`Fotografia real do espaço de ${store.shortName}`}
               className="hero-photo"
