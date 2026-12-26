@@ -32,6 +32,5 @@ Consultar [public/images/README.md](public/images/README.md) para os nomes exact
 
 ## Pontos que precisam de confirmação
 
-- Nome do primeiro serviço apresentado no preçário de Sintra (actualmente `[confirmar nome]`).
 - Ficheiros originais do logótipo e fotografias, ainda não disponíveis neste repositório/conversa.
 - URL pública final do website, para configurar canonical, sitemap e partilha social com domínio definitivo.
