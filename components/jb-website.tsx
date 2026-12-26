@@ -1,6 +1,8 @@
 "use client";
 
+import Image from "next/image";
 import { useState } from "react";
+import type { ReactNode } from "react";
 
 type StoreId = "alcabideche" | "sintra";
 
@@ -54,7 +56,7 @@ const STORES: Record<StoreId, Store> = {
       "https://www.fresha.com/pt-PT/a/dany-barbershop-agendamentos-algueirao-mem-martins-algueirao-mem-martins-avenida-chaby-pinheiro-ppa5hmhd/all-offer?venue=true",
     heroImage: "/images/hero-sintra.jpg",
     services: [
-      { name: "[confirmar nome]", duration: "45 min", price: "14 €" },
+      { name: "Corte degradê", duration: "45 min", price: "14 €" },
       { name: "Corte simples", duration: "30 min", price: "12 €" },
       { name: "Cabelo + barba", duration: "1h", price: "22 €" },
       { name: "Combo com Jhone Souza: cabelo, barba e sobrancelhas", duration: "1h30", price: "35 €" }
@@ -103,22 +105,26 @@ function PhotoFrame({
   src,
   alt,
   label,
-  className = ""
+  className = "",
+  priority = false
 }: {
   src: string;
   alt: string;
   label: string;
   className?: string;
+  priority?: boolean;
 }) {
   const [available, setAvailable] = useState(true);
 
   return (
     <figure className={`photo-frame ${className}`}>
       {available ? (
-        <img
+        <Image
           src={src}
           alt={alt}
-          loading="lazy"
+          fill
+          sizes={priority ? "(max-width: 700px) 100vw, 52vw" : "(max-width: 700px) 100vw, 42vw"}
+          priority={priority}
           onError={() => setAvailable(false)}
         />
       ) : (
@@ -142,7 +148,7 @@ function StoreSelector({
   return (
     <div className="store-selector" aria-label="Escolher loja">
       <span className="selector-label">A tua loja</span>
-      <div className="selector-options" role="group" aria-label="Seleccionar localização">
+      <div className="selector-options" role="group" aria-label="Selecionar localização">
         {(["alcabideche", "sintra"] as const).map((id) => (
           <button
             key={id}
@@ -166,7 +172,7 @@ function BookingLink({
   onClick
 }: {
   store: Store;
-  children: React.ReactNode;
+  children: ReactNode;
   className?: string;
   onClick?: () => void;
 }) {
@@ -263,7 +269,9 @@ export default function JBWebsite() {
           </div>
           <div className="hero-visual">
             <PhotoFrame
+              key={store.id}
               src={store.heroImage}
+              priority
               alt={`Espaço JB Studio Capilar em ${store.shortName}`}
               label={`Fotografia real do espaço de ${store.shortName}`}
               className="hero-photo"
@@ -318,7 +326,7 @@ export default function JBWebsite() {
                       aria-pressed={isSelected}
                       onClick={() => chooseStore(id)}
                     >
-                      {isSelected ? "Loja seleccionada" : "Escolher loja"}
+                      {isSelected ? "Loja selecionada" : "Escolher loja"}
                     </button>
                   </article>
                 );
@@ -346,7 +354,7 @@ export default function JBWebsite() {
                 />
               </div>
               <a className="text-link map-link" href={mapsLink} target="_blank" rel="noopener noreferrer">
-                Abrir direcções no Google Maps
+                Abrir direções no Google Maps
               </a>
               <BookingLink store={store} className="button button-primary location-booking">
                 Marcar nesta loja
@@ -368,7 +376,7 @@ export default function JBWebsite() {
             <div className="services-context" aria-live="polite">
               <span>PREÇÁRIO DE</span>
               <strong>{store.shortName}</strong>
-              <p>Os valores apresentados correspondem à loja seleccionada.</p>
+              <p>Os valores apresentados correspondem à loja selecionada.</p>
             </div>
           </div>
 
@@ -392,7 +400,7 @@ export default function JBWebsite() {
               <h3>Mais opções.<br />A mesma exigência.</h3>
               <p>
                 Também disponíveis na JB: barboterapia, química e pintura.
-                Consulta a oferta actualizada e a disponibilidade na Fresha.
+                Consulta a oferta atualizada e a disponibilidade na Fresha.
               </p>
               <BookingLink store={store} className="button button-outline">
                 Ver serviços na Fresha
@@ -483,19 +491,19 @@ export default function JBWebsite() {
             <h2 id="studio-title">Soluções pensadas<br /><span>para ti.</span></h2>
             <p className="studio-lead">
               Cada solução é escolhida depois de uma avaliação individual.
-              O objectivo é perceber o que procuras e o que faz sentido para ti.
+              O objetivo é perceber o que procuras e o que faz sentido para ti.
             </p>
             <div className="capillary-list">
               <div><span>01</span><div><h3>Micropigmentação Scalp</h3><p>Efeito de maior densidade e definição do contorno.</p></div></div>
               <div><span>02</span><div><h3>Micropigmentação de barba</h3><p>Define o desenho e ajuda a disfarçar falhas.</p></div></div>
-              <div><span>03</span><div><h3>Prótese capilar</h3><p>Soluções capilares seleccionadas após avaliação.</p></div></div>
-              <div><span>04</span><div><h3>Prótese fio a fio</h3><p>Uma opção de aspecto discreto e natural.</p></div></div>
+              <div><span>03</span><div><h3>Prótese capilar</h3><p>Soluções capilares selecionadas após avaliação.</p></div></div>
+              <div><span>04</span><div><h3>Prótese fio a fio</h3><p>Uma opção de aspeto discreto e natural.</p></div></div>
               <div><span>05</span><div><h3>Manutenção de prótese</h3><p>Higienização e ajuste.</p></div></div>
             </div>
             <BookingLink store={store} className="button button-primary studio-cta">
               Marcar uma avaliação
             </BookingLink>
-            <p className="studio-footnote">A marcação abre a Fresha da loja seleccionada: {store.shortName}.</p>
+            <p className="studio-footnote">A marcação abre a Fresha da loja selecionada: {store.shortName}.</p>
           </div>
         </div>
       </section>
