@@ -513,7 +513,6 @@ export default function JBWebsite() {
       <DotDivider />
 
       <section className="section academy-section" id="academy" aria-labelledby="academy-title">
-        <div className="academy-dots" aria-hidden="true" />
         <div className="container academy-grid">
           <div className="academy-copy">
             <p className="section-index">05 — JOHNNY ACADEMY</p>
