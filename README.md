@@ -1,6 +1,6 @@
 # JB Studio Capilar
 
-Website em Next.js para as lojas de Alcabideche e Sintra. O objectivo principal é encaminhar cada visitante para a página Fresha da loja seleccionada.
+Website em Next.js para as lojas de Alcabideche e Sintra. O objetivo principal é encaminhar cada visitante para a página Fresha da loja selecionada.
 
 ## Desenvolvimento
 
@@ -21,8 +21,8 @@ pnpm build
 ## Conteúdo e comportamento
 
 - O selector Alcabideche / Sintra fica no cabeçalho fixo e controla o preçário, horários, morada, mapa e todos os CTAs Fresha.
-- Em telemóvel existe uma acção de marcação fixa no fundo do ecrã.
-- O mapa é carregado a partir da morada da loja seleccionada.
+- Em telemóvel existe uma ação de marcação fixa no fundo do ecrã.
+- O mapa é carregado a partir da morada da loja selecionada.
 - O schema.org inclui dados locais separados para as duas lojas.
 - As fotografias em falta são assinaladas no próprio site; não são substituídas por imagens fictícias.
 
