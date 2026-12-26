@@ -20,7 +20,7 @@ pnpm build
 
 ## Conteúdo e comportamento
 
-- O selector Alcabideche / Sintra fica no cabeçalho fixo e controla o preçário, horários, morada, mapa e todos os CTAs Fresha.
+- O seletor Alcabideche / Sintra fica no cabeçalho fixo e controla o preçário, horários, morada, mapa e todos os CTAs Fresha.
 - Em telemóvel existe uma ação de marcação fixa no fundo do ecrã.
 - O mapa é carregado a partir da morada da loja selecionada.
 - O schema.org inclui dados locais separados para as duas lojas.
